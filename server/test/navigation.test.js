@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildGraph,shortestPath,mapLinks} from '../../client/src/navigation.js';
+const departments=[{id:1,name:'Cardiology',floor:'2nd floor',wing:'East Wing'},{id:2,name:'General Medicine',floor:'Ground floor',wing:'Central Wing'},{id:3,name:'Unknown',floor:'9th floor',wing:'West Wing'}];
+test('database IDs and floors are retained; unsupported floors omitted',()=>{const g=buildGraph(departments);assert.equal(g.rooms.length,2);assert.equal(g.nodes['dept:1'].f,2)});
+test('multi-floor accessible route uses lifts and excludes stairs',()=>{const g=buildGraph(departments);const r=shortestPath(g,'reception','dept:1',true);assert.ok(r);assert.equal(r.steps.filter(s=>s.kind==='lift').length,2);assert.ok(r.steps.every(s=>s.kind!=='stairs'))});
+test('unknown and disconnected destinations return null',()=>{const g=buildGraph(departments);assert.equal(shortestPath(g,'reception','dept:3'),null);g.edges=[];assert.equal(shortestPath(g,'reception','dept:1'),null)});
+test('same-floor route and chat links',()=>{const g=buildGraph(departments);assert.ok(shortestPath(g,'reception','dept:2').steps.every(s=>s.kind==='walk'));assert.equal(mapLinks('Cardiology is on the 2nd floor',departments).length,1);assert.equal(mapLinks('Call your local emergency services; Cardiology floor',departments).length,0)});
