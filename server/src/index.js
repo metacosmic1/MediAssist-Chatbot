@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import path from 'node:path';
+import express from 'express';
+import {fileURLToPath} from 'node:url';
+import {createApp} from './app.js';
+const {app}=createApp();
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../dist');
+app.use(express.static(root));
+app.get('*',(req,res)=>res.sendFile(path.join(root,'index.html')));
+const port=Number(process.env.PORT||3001);
+app.listen(port,()=>console.log(`MediAssist API running on http://localhost:${port}`));
