@@ -162,3 +162,11 @@ MediAssist-Chatbot/
 ## License
 
 MIT — see `LICENSE`.
+
+## Indoor hospital navigation
+
+Sign in and open **Hospital Map**, search for a department or use **Show on Map** in the directory or relevant chatbot replies. Select reception or a floor lift, choose wheelchair mode to exclude stair edges, and switch floors to view route segments. Zoom and scroll the SVG; department rooms support keyboard activation.
+
+The React map consumes the existing department API data (ID, name, floor and wing). `client/src/navigation.js` constructs a fictional corridor graph and uses Dijkstra's shortest-path algorithm; `HospitalMap.jsx` renders the SVG. No database migration, mapping API or additional package is needed. Unsupported floors are omitted with a warning. All geometry and accessibility assumptions are fictional and must never be used for actual hospital navigation or emergency guidance.
+
+Run `npm run check` for the existing API suite, navigation unit tests and production build. For manual verification, sign in, open each floor, search a department, follow a cross-floor route with wheelchair mode, zoom, use keyboard selection, and check directory/chat links and existing appointment flows.
